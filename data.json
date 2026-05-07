@@ -1,0 +1,18 @@
+export const data=[
+    {
+        "id": 1,
+        "name": "Push-ups",
+        "description": "A bodyweight exercise that targets the chest, shoulders, and triceps.",
+    },
+    {
+        "id": 2,
+        "name": "Squats",
+        "description": "A lower body exercise that targets the quadriceps, hamstrings, and glutes.",
+        },
+    {
+        "id": 3,
+        "name": "Plank",
+        "description": "An isometric core exercise that strengthens the abdominal muscles and lower back.",
+        
+    }
+]
