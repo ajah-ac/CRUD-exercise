@@ -5,7 +5,7 @@ const app = express();
 app.listen(3000, () => {
   console.log('Server is running on port 3000');
 });
-  const allItems=JSON.parse(fs.readFileSync('./data.json', 'utf8'))
+  let allItems=JSON.parse(fs.readFileSync('./data.json', 'utf8'))
 
 app.use(express.json());
 app.get('/', (req, res) => {
@@ -19,7 +19,7 @@ app.post('/new-item',(req,res)=>{
     description:req.body.description
   }
   allItems.push(newItem)
-  fs.writeFileSync('./data.json',JSON.stringify(allItems))
+  fs.writeFileSync('./data.json',JSON.stringify(allItems,null,2))
   
 res.json(newItem)
 })
@@ -36,7 +36,8 @@ fs.writeFileSync('./data.json',JSON.stringify(allItems))
 app.delete('/delete-item/:id',(req,res)=>{
   const id=+req.params.id
   allItems=allItems.filter(item=>item.id!==id)
-  res.status().send(` item with ID ${id} deleted`)
+  fs.writeFileSync('./data.json',JSON.stringify(allItems))
+  res.status(200).send(` item with ID ${id} deleted`)
 })
 
 
