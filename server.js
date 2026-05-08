@@ -35,10 +35,8 @@ fs.writeFileSync('./data.json',JSON.stringify(allItems))
 
 app.delete('/delete-item/:id',(req,res)=>{
   const id=+req.params.id
-  const itemToDelete=allItems.find(item=>item.id===id)
-  res.send(` item with ID ${id} deleted`)
-
-  
+  allItems=allItems.filter(item=>item.id!==id)
+  res.status().send(` item with ID ${id} deleted`)
 })
 
 
